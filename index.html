@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tea Bench | Tea & Milkshakes</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8ed;
+    color: #3b2415;
+}
+
+/* Header */
+
+header {
+    background: #4b2817;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    color: #ffd27d;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+/* Shop information */
+
+.shop-info {
+    text-align: center;
+    padding: 20px;
+    background: #f6e4c9;
+}
+
+.shop-info p {
+    margin: 8px 0;
+}
+
+.shop-info a {
+    color: #4b2817;
+    font-weight: bold;
+}
+
+/* Menu */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.category {
+    margin-bottom: 30px;
+}
+
+.category h2 {
+    background: #4b2817;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.product {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #8b4513;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Quantity buttons */
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity button {
+    background: #4b2817;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.quantity button:hover {
+    background: #8b4513;
+}
+
+.quantity span {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Cart */
+
+.cart {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000015;
+    margin: 30px 0;
+}
+
+.cart h2 {
+    margin-bottom: 15px;
+    color: #4b2817;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-total {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* WhatsApp button */
+
+.order-btn {
+    display: block;
+    width: 100%;
+    background: #25d366;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.order-btn:hover {
+    background: #1da851;
+}
+
+.order-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* Google Maps */
+
+.map-section {
+    margin: 30px 0;
+}
+
+.map-section h2 {
+    margin-bottom: 15px;
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Footer */
+
+footer {
+    background: #4b2817;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .cart {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ Tea Bench</h1>
+    <p>Your Favourite Tea & Refreshment Shop</p>
+</header>
+
+<section class="shop-info">
+    <p><strong>📍 Address:</strong></p>
+    <p>
+        210, Ananda College, National Highway,
+        Devakottai, Tamil Nadu 630303
+    </p>
+
+    <p>
+        <strong>📞 Order:</strong>
+        <a href="tel:+919003627206">+91 9003627206</a>
+    </p>
+</section>
+
+<main class="container">
+
+    <div id="menu"></div>
+
+    <!-- Final Order Cart -->
+
+    <section class="cart">
+        <h2>🛒 Your Final Order</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <div class="cart-total">
+            Total: ₹<span id="total">0</span>
+        </div>
+
+        <button
+            class="order-btn"
+            id="whatsapp-order"
+            onclick="orderOnWhatsApp()"
+            disabled>
+            Order on WhatsApp
+        </button>
+    </section>
+
+    <!-- Google Maps -->
+
+    <section class="map-section">
+        <h2>📍 Find Tea Bench</h2>
+
+        <iframe
+            src="https://maps.google.com/maps?q=210%20Ananda%20College%20National%20Highway%20Devakottai%20Tamil%20Nadu%20630303&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <p style="margin-top: 10px;">
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=210%20Ananda%20College%20National%20Highway%20Devakottai%20Tamil%20Nadu%20630303"
+                target="_blank">
+                Open location in Google Maps
+            </a>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Tea Bench</p>
+    <p>Made with ❤️ for tea lovers</p>
+</footer>
+
+<script>
+
+/* Tea Bench Menu */
+
+const menuData = [
+    {
+        category: "Milk Tea Types",
+        items: [
+            { name: "Dum Tea", price: 15 },
+            { name: "Masala Tea", price: 20 },
+            { name: "Ginger Tea", price: 20 },
+            { name: "Chocolate Tea", price: 20 },
+            { name: "Pan Tea", price: 20 }
+        ]
+    },
+    {
+        category: "Flower Tea Types",
+        items: [
+            { name: "Rose Tea", price: 20 },
+            { name: "Lavender Tea", price: 20 }
+        ]
+    },
+    {
+        category: "Milk Special Tea",
+        items: [
+            { name: "Badam Tea", price: 20 },
+            { name: "Horlicks Tea", price: 20 },
+            { name: "Boost Tea", price: 20 }
+        ]
+    },
+    {
+        category: "Fruit Tea Types",
+        items: [
+            { name: "Mango Tea", price: 20 },
+            { name: "Grapes Tea", price: 20 },
+            { name: "Orange Tea", price: 20 },
+            { name: "Strawberry Tea", price: 20 }
+        ]
+    },
+    {
+        category: "Coolers",
+        items: [
+            { name: "Green Apple Ice Tea", price: 40 },
+            { name: "Grapes Ice Tea", price: 40 }
+        ]
+    },
+    {
+        category: "Milk Shakes",
+        items: [
+            { name: "Chocolate Milk Shake", price: 80 },
+            { name: "Vanilla Milk Shake", price: 60 }
+        ]
+    }
+];
+
+/* Product quantities */
+
+const cart = {};
+
+/* Display menu */
+
+function displayMenu() {
+    const menu = document.getElementById("menu");
+
+    menuData.forEach((category, categoryIndex) => {
+
+        const section = document.createElement("section");
+        section.className = "category";
+
+        const heading = document.createElement("h2");
+        heading.textContent = category.category;
+
+        section.appendChild(heading);
+
+        const products = document.createElement("div");
+        products.className = "products";
+
+        category.items.forEach((item, itemIndex) => {
+
+            const id = categoryIndex + "-" + itemIndex;
+
+            cart[id] = {
+                name: item.name,
+                price: item.price,
+                quantity: 0
+            };
+
+            const product = document.createElement("div");
+            product.className = "product";
+
+            product.innerHTML = `
+                <div>
+                    <h3>${item.name}</h3>
+                    <p class="price">₹${item.price}</p>
+                </div>
+
+                <div class="quantity">
+                    <button
+                        onclick="changeQuantity('${id}', -1)"
+                        aria-label="Remove ${item.name}">
+                        −
+                    </button>
+
+                    <span id="quantity-${id}">0</span>
+
+                    <button
+                        onclick="changeQuantity('${id}', 1)"
+                        aria-label="Add ${item.name}">
+                        +
+                    </button>
+                </div>
+            `;
+
+            products.appendChild(product);
+        });
+
+        section.appendChild(products);
+        menu.appendChild(section);
+    });
+}
+
+/* Plus and minus */
+
+function changeQuantity(id, change) {
+
+    cart[id].quantity += change;
+
+    if (cart[id].quantity < 0) {
+        cart[id].quantity = 0;
+    }
+
+    document.getElementById("quantity-" + id).textContent =
+        cart[id].quantity;
+
+    updateCart();
+}
+
+/* Update final cart */
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cart-items");
+    const totalElement = document.getElementById("total");
+    const orderButton = document.getElementById("whatsapp-order");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let itemCount = 0;
+
+    Object.values(cart).forEach(item => {
+
+        if (item.quantity > 0) {
+
+            itemCount++;
+
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+
+            const row = document.createElement("div");
+            row.className = "cart-item";
+
+            const name = document.createElement("span");
+            name.textContent =
+                `${item.name} × ${item.quantity}`;
+
+            const price = document.createElement("strong");
+            price.textContent = `₹${itemTotal}`;
+
+            row.appendChild(name);
+            row.appendChild(price);
+
+            cartItems.appendChild(row);
+        }
+    });
+
+    if (itemCount === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    totalElement.textContent = total;
+
+    orderButton.disabled = itemCount === 0;
+}
+
+/* WhatsApp order */
+
+function orderOnWhatsApp() {
+
+    let orderDetails = "";
+    let total = 0;
+
+    Object.values(cart).forEach(item => {
+
+        if (item.quantity > 0) {
+
+            const itemTotal = item.price * item.quantity;
+
+            orderDetails +=
+                `${item.name} x ${item.quantity} = ₹${itemTotal}\n`;
+
+            total += itemTotal;
+        }
+    });
+
+    if (total === 0) {
+        alert("Please select at least one item.");
+        return;
+    }
+
+    /* Greeting appears only once */
+
+    const message =
+        "Heyy I want too Order Something\n\n" +
+        orderDetails +
+        "\nTotal: ₹" + total;
+
+    const phoneNumber = "919003627206";
+
+    const whatsappURL =
+        "https://wa.me/" + phoneNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+/* Start website */
+
+displayMenu();
+updateCart();
+
+</script>
+
+</body>
+</html>
